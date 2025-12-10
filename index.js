@@ -1,11 +1,14 @@
+import cors from "cors"
 import dotenv from "dotenv"
 import express from "express"
 import { connectDb } from "./src/Config/Db.js"
 import AuthRoute from "./src/Routes/Auth.route.js"
 
+const app = express()
+app.use(cors())
+
 dotenv.config()
 
-const app = express()
 app.use(express.json())
 connectDb()
 
